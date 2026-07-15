@@ -1,0 +1,8 @@
+2026-06-01 10:00:01 INFO  Server started on port 8080
+2026-06-01 10:00:15 WARN  High memory usage: 85%
+2026-06-01 10:01:02 ERROR Database connection failed: timeout
+2026-06-01 10:01:05 INFO  Retrying connection...
+2026-06-01 10:01:10 INFO  Connection restored
+2026-06-01 10:02:00 ERROR Disk space low: 5% remaining
+2026-06-01 10:03:00 WARN  Slow query detected: 2500ms
+2026-06-01 10:04:00 INFO  Backup completed successfully
