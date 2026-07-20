@@ -182,3 +182,24 @@ func TestParseFile(t *testing.T) {
 		})
 	}
 }
+
+func TestStats(t *testing.T) {
+	entries, err := ParseFile("../../testdata/sample.log")
+	if err != nil {
+		t.Fatalf("Ошибка парсинга файла: %v", err)
+	}
+
+	stats := Stats(entries)
+
+	if stats["INFO"] != 4 {
+		t.Errorf("Неверное количество INFO логов, ожидалось 4, получено %d", stats["INFO"])
+	}
+
+	if stats["WARN"] != 2 {
+		t.Errorf("Неверное количество WARN логов, ожидалось 2, получено %d", stats["WARN"])
+	}
+
+	if stats["ERROR"] != 2 {
+		t.Errorf("Неверное количество ERROR логов, ожидалось 2, получено %d", stats["ERROR"])
+	}
+}

@@ -72,3 +72,15 @@ func ParseFile(filename string) ([]LogEntry, error) {
 
 	return entries, nil
 }
+
+func Stats(entries []LogEntry) map[string]int {
+
+	stats := make(map[string]int)
+
+	for _, entry := range entries {
+		stats[entry.Level]++
+
+		stats["TOTAL"]++
+	}
+	return stats
+}
