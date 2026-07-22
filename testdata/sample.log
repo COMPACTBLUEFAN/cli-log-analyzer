@@ -6,3 +6,15 @@
 2026-06-01 10:02:00 ERROR Disk space low: 5% remaining
 2026-06-01 10:03:00 WARN  Slow query detected: 2500ms
 2026-06-01 10:04:00 INFO  Backup completed successfully
+2026-06-01 10:05:00 INFO  User 'admin' logged in
+2026-06-01 10:06:12 WARN  API rate limit approached for IP 192.168.1.5
+2026-06-01 10:07:33 INFO  Processing batch job #402
+2026-06-01 10:08:45 ERROR Failed to send email to 'user@example.com'
+2026-06-01 10:09:10 INFO  Batch job #402 completed
+2026-06-01 10:10:00 WARN  High CPU usage: 92%
+2026-06-01 10:11:05 INFO  Scaling up worker nodes
+2026-06-01 10:12:30 INFO  New worker node initialized
+2026-06-01 10:15:00 ERROR Cache server unreachable
+2026-06-01 10:15:05 INFO  Attempting to reconnect to cache...
+2026-06-01 10:15:20 INFO  Cache connection successful
+2026-06-01 10:16:00 WARN  Response time degraded

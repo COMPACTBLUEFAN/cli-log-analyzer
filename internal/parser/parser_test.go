@@ -145,6 +145,18 @@ func TestParseFile(t *testing.T) {
 				{Timestamp: mustParseTime("2026-06-01 10:02:00"), Level: "ERROR", Message: "Disk space low: 5% remaining"},
 				{Timestamp: mustParseTime("2026-06-01 10:03:00"), Level: "WARN", Message: "Slow query detected: 2500ms"},
 				{Timestamp: mustParseTime("2026-06-01 10:04:00"), Level: "INFO", Message: "Backup completed successfully"},
+				{Timestamp: mustParseTime("2026-06-01 10:05:00"), Level: "INFO", Message: "User 'admin' logged in"},
+				{Timestamp: mustParseTime("2026-06-01 10:06:12"), Level: "WARN", Message: "API rate limit approached for IP 192.168.1.5"},
+				{Timestamp: mustParseTime("2026-06-01 10:07:33"), Level: "INFO", Message: "Processing batch job #402"},
+				{Timestamp: mustParseTime("2026-06-01 10:08:45"), Level: "ERROR", Message: "Failed to send email to 'user@example.com'"},
+				{Timestamp: mustParseTime("2026-06-01 10:09:10"), Level: "INFO", Message: "Batch job #402 completed"},
+				{Timestamp: mustParseTime("2026-06-01 10:10:00"), Level: "WARN", Message: "High CPU usage: 92%"},
+				{Timestamp: mustParseTime("2026-06-01 10:11:05"), Level: "INFO", Message: "Scaling up worker nodes"},
+				{Timestamp: mustParseTime("2026-06-01 10:12:30"), Level: "INFO", Message: "New worker node initialized"},
+				{Timestamp: mustParseTime("2026-06-01 10:15:00"), Level: "ERROR", Message: "Cache server unreachable"},
+				{Timestamp: mustParseTime("2026-06-01 10:15:05"), Level: "INFO", Message: "Attempting to reconnect to cache..."},
+				{Timestamp: mustParseTime("2026-06-01 10:15:20"), Level: "INFO", Message: "Cache connection successful"},
+				{Timestamp: mustParseTime("2026-06-01 10:16:00"), Level: "WARN", Message: "Response time degraded"},
 			},
 			wantErr: false,
 		},
@@ -191,15 +203,15 @@ func TestStats(t *testing.T) {
 
 	stats := Stats(entries)
 
-	if stats["INFO"] != 4 {
-		t.Errorf("Неверное количество INFO логов, ожидалось 4, получено %d", stats["INFO"])
+	if stats["INFO"] != 11 {
+		t.Errorf("Неверное количество INFO логов, ожидалось 11, получено %d", stats["INFO"])
 	}
 
-	if stats["WARN"] != 2 {
-		t.Errorf("Неверное количество WARN логов, ожидалось 2, получено %d", stats["WARN"])
+	if stats["WARN"] != 5 {
+		t.Errorf("Неверное количество WARN логов, ожидалось 5, получено %d", stats["WARN"])
 	}
 
-	if stats["ERROR"] != 2 {
-		t.Errorf("Неверное количество ERROR логов, ожидалось 2, получено %d", stats["ERROR"])
+	if stats["ERROR"] != 4 {
+		t.Errorf("Неверное количество ERROR логов, ожидалось 4, получено %d", stats["ERROR"])
 	}
 }
